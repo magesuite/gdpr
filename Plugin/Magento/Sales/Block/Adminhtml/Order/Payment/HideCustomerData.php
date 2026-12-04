@@ -15,4 +15,3 @@ class HideCustomerData extends \MageSuite\Gdpr\Model\HideCustomerData\AbstractHi
         return $proceed();
     }
 }
-

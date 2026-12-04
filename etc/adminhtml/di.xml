@@ -2,4 +2,8 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
     <preference for="Magento\User\Block\Role\Tab\Info" type="MageSuite\Gdpr\Block\Role\Tab\Info"/>
+
+    <type name="Magento\Backend\App\AbstractAction">
+        <plugin name="deny_access_to_restricted_action" type="MageSuite\Gdpr\Plugin\Magento\Backend\App\AbstractAction\DenyAccessToRestrictedAction" sortOrder="110"/>
+    </type>
 </config>
