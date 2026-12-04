@@ -32,14 +32,19 @@ class CustomerDataVisibility
             return false;
         }
 
-        $action = $this->request->getFullActionName();
+        return $this->isAnonymizedAction(strtolower($this->request->getFullActionName()));
+    }
 
-        foreach ($this->anonymizedActionsProviders as $actionsList) {
-            if (in_array($action, $actionsList->getAnonymizedActions())) {
-                return true;
-            }
-        }
+    protected function isAnonymizedAction(string $action): bool
+    {
+        return in_array($action, $this->getAnonymizedActionsWithActionSuffixAliases(), true);
+    }
 
-        return false;
+    protected function getAnonymizedActionsWithActionSuffixAliases(): array
+    {
+        $anonymizedActions = array_map('strtolower', array_merge(...array_map(fn($actionsList) => array_values($actionsList->getAnonymizedActions()), array_values($this->anonymizedActionsProviders))));
+        $actionSuffixAliases = array_map(fn($anonymizedAction) => sprintf('%saction', $anonymizedAction), $anonymizedActions);
+
+        return array_merge($anonymizedActions, $actionSuffixAliases);
     }
 }

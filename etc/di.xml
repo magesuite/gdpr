@@ -59,6 +59,30 @@
                 <item name="order_shipment" xsi:type="object">MageSuite\Gdpr\Model\HideCustomerData\Actions\OrderShipmentAction</item>
                 <item name="sales_order" xsi:type="object">MageSuite\Gdpr\Model\HideCustomerData\Actions\SalesOrderAction</item>
                 <item name="sales_shipment" xsi:type="object">MageSuite\Gdpr\Model\HideCustomerData\Actions\SalesShipmentAction</item>
+                <item name="sales_document" xsi:type="object">MageSuite\Gdpr\Model\HideCustomerData\Actions\SalesDocumentAction</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="MageSuite\Gdpr\Model\Authorization\IsActionRestricted">
+        <arguments>
+            <argument name="restrictedActionPrefixes" xsi:type="array">
+                <item name="newsletter_subscriber" xsi:type="string">newsletter_subscriber_</item>
+                <item name="newsletter_problem" xsi:type="string">newsletter_problem_</item>
+                <item name="sales_order_create" xsi:type="string">sales_order_create_</item>
+                <item name="sales_order_edit" xsi:type="string">sales_order_edit_</item>
+                <item name="reports_shopcart_abandoned" xsi:type="string">reports_report_shopcart_abandoned</item>
+                <item name="reports_shopcart_export_abandoned" xsi:type="string">reports_report_shopcart_exportAbandoned</item>
+                <item name="reports_customer_orders" xsi:type="string">reports_report_customer_orders</item>
+                <item name="reports_customer_export_orders" xsi:type="string">reports_report_customer_exportOrders</item>
+                <item name="reports_customer_totals" xsi:type="string">reports_report_customer_totals</item>
+                <item name="reports_customer_export_totals" xsi:type="string">reports_report_customer_exportTotals</item>
+                <item name="reports_review_customer" xsi:type="string">reports_report_review_customer</item>
+                <item name="reports_review_export_customer" xsi:type="string">reports_report_review_exportCustomer</item>
+                <item name="shipment_print_label" xsi:type="string">adminhtml_order_shipment_printLabel</item>
+                <item name="shipment_print_package" xsi:type="string">adminhtml_order_shipment_printPackage</item>
+                <item name="shipment_mass_print_shipping_label" xsi:type="string">adminhtml_order_shipment_massPrintShippingLabel</item>
+                <item name="shipments_mass_print_shipping_label" xsi:type="string">adminhtml_shipment_massPrintShippingLabel</item>
             </argument>
         </arguments>
     </type>
@@ -109,6 +133,27 @@
         <arguments>
             <argument name="anonymizedActions" xsi:type="array">
                 <item name="sales_shipment_print" xsi:type="string">sales_shipment_print</item>
+            </argument>
+        </arguments>
+    </virtualType>
+
+    <virtualType name="MageSuite\Gdpr\Model\HideCustomerData\Actions\SalesDocumentAction" type="MageSuite\Gdpr\Model\HideCustomerData\AbstractAnonymizedAction">
+        <arguments>
+            <argument name="anonymizedActions" xsi:type="array">
+                <item name="sales_invoice_view" xsi:type="string">sales_invoice_view</item>
+                <item name="sales_invoice_print" xsi:type="string">sales_invoice_print</item>
+                <item name="sales_invoice_pdfinvoices" xsi:type="string">sales_invoice_pdfinvoices</item>
+                <item name="sales_creditmemo_view" xsi:type="string">sales_creditmemo_view</item>
+                <item name="sales_creditmemo_print" xsi:type="string">sales_creditmemo_print</item>
+                <item name="sales_creditmemo_pdfcreditmemos" xsi:type="string">sales_creditmemo_pdfcreditmemos</item>
+                <item name="sales_shipment_view" xsi:type="string">sales_shipment_view</item>
+                <item name="sales_shipment_pdfshipments" xsi:type="string">sales_shipment_pdfshipments</item>
+                <item name="sales_order_pdfinvoices" xsi:type="string">sales_order_pdfinvoices</item>
+                <item name="sales_order_pdfcreditmemos" xsi:type="string">sales_order_pdfcreditmemos</item>
+                <item name="sales_order_pdfshipments" xsi:type="string">sales_order_pdfshipments</item>
+                <item name="sales_order_pdfdocs" xsi:type="string">sales_order_pdfdocs</item>
+                <item name="adminhtml_order_shipment_print" xsi:type="string">adminhtml_order_shipment_print</item>
+                <item name="adminhtml_order_shipment_pdfshipments" xsi:type="string">adminhtml_order_shipment_pdfshipments</item>
             </argument>
         </arguments>
     </virtualType>

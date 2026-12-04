@@ -34,7 +34,7 @@ class MigrateGdprAccess implements \Magento\Framework\Setup\Patch\DataPatchInter
 
         foreach ($rules as $rule) {
             $hideGdprAccess = $rule['permission'] === 'allow';
-            
+
             $connection->update(
                 'authorization_role',
                 ['gdpr_access' => $hideGdprAccess ? 0 : 1],

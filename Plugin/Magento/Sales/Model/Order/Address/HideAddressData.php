@@ -22,7 +22,12 @@ class HideAddressData extends \MageSuite\Gdpr\Model\HideCustomerData\AbstractHid
             'email',
             'telephone',
             'company',
-            'country_id'
+            'country_id',
+            'vat_id',
+            'fax',
+            'prefix',
+            'middlename',
+            'suffix'
         ];
 
         if (in_array($key, $keys)) {
